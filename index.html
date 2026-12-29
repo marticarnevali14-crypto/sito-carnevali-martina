@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martina Carnevali — Portfolio</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
+  <meta name="theme-color" content="#160a0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Il sito e' fatto di righe (class="row") divise in 12 colonne.
+     col-4 = largo 4 colonne, da-9 = parte dalla colonna 9 (computer);
+     t-6 = quante colonne su tablet, tel-12 = quante sul telefono.
+     Se t- o tel- non ci sono, l'elemento occupa tutte e 12 le colonne. -->
+
+<!-- ============ BARRA FISSA ============ -->
+<nav id="barra" aria-label="Menu principale">
+  <a id="logo" href="#page"><img src="img/logo-mc.svg" alt="Martina Carnevali, torna all'inizio"></a>
+  <a id="menu-chi" class="menu-voce narrow" href="#chi-sono">Chi sono</a>
+  <a id="menu-progetti" class="menu-voce narrow" href="#progetti">Progetti</a>
+  <a id="menu-passioni" class="menu-voce narrow" href="#passioni">Passioni</a>
+  <a id="menu-contatti" class="menu-voce narrow" href="#contatti">Contatti</a>
+</nav>
+
+<main class="page" id="page">
+
+  <!-- ============ COPERTINA ============ -->
+  <section id="copertina" aria-label="Copertina">
+    <canvas id="hero-granelli" role="img" aria-label="Animazione: granelli che si spostano e formano quattro immagini ispirate alle vibrazioni del suono"></canvas>
+    <div id="blocco-nome"></div>
+    <div id="sticker-bordeaux"></div>
+    <h1 class="row nome anton"><span class="col-12">MARTINA</span> <span class="col-11 da-2 tel-11 tel-da-2 t-11 t-da-2">CARNEVALI</span></h1>
+    <div class="row riga-citazione"><div id="citazione" class="col-4 t-7 tel-10"><p class="grotesk">«Mi interessa capire come le cose sono fatte.»</p></div></div>
+  </section>
+
+  <!-- ============ STRISCIA CITAZIONE ============ -->
+  <div id="striscia"><p class="anton"><span>SE ASCOLTO, DIMENTICO. SE VEDO, RICORDO. SE FACCIO, CAPISCO.<span class="autore">Bruno Munari</span></span><span aria-hidden="true">SE ASCOLTO, DIMENTICO. SE VEDO, RICORDO. SE FACCIO, CAPISCO.<span class="autore">Bruno Munari</span></span><span aria-hidden="true">SE ASCOLTO, DIMENTICO. SE VEDO, RICORDO. SE FACCIO, CAPISCO.<span class="autore">Bruno Munari</span></span><span aria-hidden="true">SE ASCOLTO, DIMENTICO. SE VEDO, RICORDO. SE FACCIO, CAPISCO.<span class="autore">Bruno Munari</span></span></p></div>
+
+  <!-- ============ CHI SONO ============ -->
+  <section id="chi-sono" aria-label="Chi sono">
+    <img id="stella-chi-1" class="gira" src="img/stella-hero-beige.svg" alt="">
+    <img id="stella-chi-2" class="gira contrario" src="img/stella-hero-crema.svg" alt="">
+    <img id="stella-chi-3" class="gira" src="img/stella-hero-nera.svg" alt="">
+    <div class="row">
+      <div id="polaroid-posto" class="col-4 t-6">
+        <figure id="polaroid">
+          <div id="nastro"></div>
+          <img id="chisono-retino" src="img/chisono-retino.svg" alt="Foto di Martina a retino">
+          <figcaption class="narrow">MARTINA, design student</figcaption>
+        </figure>
+      </div>
+      <h2 id="chi" class="anton titolo-176 col-8 da-5 t-6" aria-label="Chi sono?"><span aria-hidden="true"><span class="lettera" style="--n:0">C</span><span class="lettera" style="--n:1">H</span><span class="lettera" style="--n:2">I</span></span> <span class="outline-crema" aria-hidden="true"><span class="lettera" style="--n:3">S</span><span class="lettera" style="--n:4">O</span><span class="lettera" style="--n:5">N</span><span class="lettera" style="--n:6">O</span><span class="lettera" style="--n:7">?</span></span></h2>
+      <p class="chi-testo grotesk col-4 da-5 t-6">Sono Martina Carnevali, studentessa di Design all'Università degli Studi della Repubblica di San Marino. La passione per la comunicazione visiva nasce al Liceo d'Arte "Blaise Pascal" di Reggio Emilia, dove mi sono diplomata in Grafica.</p>
+      <p class="chi-testo grotesk col-4 da-9 t-6">Lì ho imparato graphic design, pacchetto Adobe, progettazione grafica e composizione fotografica. All'università sto approfondendo metodologie progettuali avanzate, unendo sensibilità estetica, ricerca visiva e capacità analitica.</p>
+    </div>
+  </section>
+
+  <!-- ============ I MIEI PROGETTI ============ -->
+  <section id="progetti" aria-label="I miei progetti">
+    <img id="texture-progetti" class="rientra" src="img/texture-progetti.svg" alt="">
+    <div class="row">
+      <h2 class="anton titolo-210 col-12"><span class="outline-nero">I MIEI</span> <span id="progetti-titolo">PROGETTI</span></h2>
+    </div>
+    <div id="giostra">
+      <p id="giostra-invito" class="grotesk">Scopri i miei progetti</p>
+      <a class="riquadro" href="#progetto-01"><span class="riquadro-dentro"><img src="img/indice-occhiali.jpg" alt="Occhiali protettivi, render 3D"><span class="riquadro-titolo anton">01. OCCHIALI 3D</span></span></a>
+      <a class="riquadro" href="#progetto-02"><span class="riquadro-dentro"><img src="img/indice-blitz.jpg" alt="Poster Blitz in contesto urbano"><span class="riquadro-titolo anton">02. BLITZ</span></span></a>
+      <a class="riquadro" href="#progetto-03"><span class="riquadro-dentro"><img src="img/indice-baddie.jpg" alt="Manifesto tipografico Baddie"><span class="riquadro-titolo anton">03. BADDIE</span></span></a>
+      <a class="riquadro" href="#progetto-04"><span class="riquadro-dentro"><img src="img/indice-cerami.jpg" alt="Contenitore Cer-ami in tessuto cerato"><span class="riquadro-titolo anton">04. CER-AMI</span></span></a>
+      <a class="riquadro" href="#progetto-05"><span class="riquadro-dentro"><img src="img/indice-disorder.jpg" alt="Copertine della rivista Disorder"><span class="riquadro-titolo anton">05. DISORDER</span></span></a>
+      <a class="riquadro" href="#progetto-06"><span class="riquadro-dentro"><img src="img/indice-canto.jpg" alt="Leporello Canto XXVI"><span class="riquadro-titolo anton">06. CANTO XXVI</span></span></a>
+      <a class="riquadro" href="#progetto-07"><span class="riquadro-dentro"><img src="img/indice-grow.jpg" alt="Scritta GROW in pongo"><span class="riquadro-titolo anton">07. GROW</span></span></a>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section id="progetto-01" class="progetto" aria-labelledby="occhiali">
+    <div class="apertura"><div class="palco">
+        <div class="row testata">
+          <div class="testo-progetto col-4 da-9">
+            <p class="num anton" aria-hidden="true">01</p>
+            <img class="stella gira" src="img/stella-01.svg" alt="">
+            <h3 id="occhiali" class="anton titolo-110">OCCHIALI <span class="outline-nero">3D</span></h3>
+            <p class="frase grotesk">Proteggere lo sguardo, dal rilievo al render.</p>
+          </div>
+          <div class="foto-progetto col-7">
+            <img id="foto-occhiali" class="foto-grande" src="img/foto-occhiali.jpg" alt="Occhiali protettivi indossati, render 3D">
+          </div>
+        </div>
+    </div></div>
+    <div class="row descrizione">
+      <p class="grotesk paragrafo col-8 da-3 t-10 t-da-2">Modellazione CAD 3D in Rhinoceros di occhiali protettivi da lavoro. Ho gestito l'intero processo: dal rilievo dell'oggetto reale alle superfici complesse e ai raccordi, fino a tavole tecniche e render fotorealistici.</p>
+    </div>
+    <div class="row">
+      <button id="occhiali-visore" class="col-12" type="button" aria-label="Occhiali in 3D"></button>
+      <p id="occhiali-invito" class="invito grotesk col-12">Caricamento degli occhiali 3D…</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="progetto-02" class="progetto" aria-labelledby="blitz">
+    <div class="apertura"><div class="palco">
+        <div class="row testata">
+          <div class="testo-progetto col-4">
+            <p class="num anton" aria-hidden="true">02</p>
+            <img class="stella gira" src="img/stella-02.svg" alt="">
+            <h3 id="blitz" class="anton titolo-110">BLITZ</h3>
+            <p class="frase grotesk">La velocità, vista attraverso una lente.</p>
+          </div>
+          <div class="foto-progetto col-7 da-6">
+            <img id="foto-blitz" class="foto-grande" src="img/foto-blitz.jpg" alt="Poster Blitz in contesto urbano">
+          </div>
+        </div>
+    </div></div>
+    <div class="row descrizione">
+      <p class="grotesk paragrafo col-8 da-3 t-10 t-da-2">Comunicazione visiva per il lancio di un brand di occhiali sportivi: un manufatto promozionale che unisce tipografia d'impatto, sfumature energiche e visual di prodotto per trasmettere velocità e performance.</p>
+    </div>
+    <div class="row file">
+      <figure id="blitz-1" class="manifesto col-3 da-2 t-6 tel-10"><img src="img/blitz-1.jpg" alt="Manifesto Blitz: volto di un'atleta con gli occhiali, wear. blink. gone."><figcaption><h4 class="grotesk">Il riflesso</h4></figcaption></figure>
+      <figure id="blitz-2" class="manifesto giu-2 col-3 da-8 t-6 tel-10 tel-da-3"><img src="img/blitz-2.jpg" alt="Manifesto Blitz: ciclista, Power hides in silence, vision rules the unseen"><figcaption><h4 class="grotesk">La sfumatura</h4></figcaption></figure>
+      <figure id="blitz-3" class="manifesto col-3 da-5 t-6 t-da-4 tel-10"><img src="img/blitz-3.jpg" alt="Manifesto Blitz fucsia: corridore, Wear Blink Gone"><figcaption><h4 class="grotesk">Lo scatto</h4></figcaption></figure>
+      <img id="texture-blitz" class="vuoto rientra" src="img/texture-blitz.svg" alt="">
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="progetto-03" class="progetto" aria-labelledby="baddie">
+    <div class="apertura"><div class="palco">
+        <div class="row testata">
+          <div class="testo-progetto col-4 da-9">
+            <p class="num anton" aria-hidden="true">03</p>
+            <h3 id="baddie" class="anton titolo-110">BADDIE</h3>
+            <p class="frase grotesk">Una parola che diventa materia.</p>
+          </div>
+          <div class="foto-progetto col-7">
+            <img id="foto-baddie" class="foto-grande" src="img/foto-baddie.jpg" alt="Manifesto tipografico Baddie">
+          </div>
+        </div>
+    </div></div>
+    <div class="row descrizione">
+      <p class="grotesk paragrafo col-8 da-3 t-10 t-da-2">Manifesto tipografico sperimentale basato sul neologismo Baddie. Un'esplorazione tra grafica e 3D che trasforma i caratteri in materia plastica e lucida, per un'estetica audace e contemporanea.</p>
+    </div>
+    <div class="row file">
+      <figure id="baddie-1" class="manifesto giu-2 col-3 da-3 t-6 tel-10"><img src="img/baddie-1.jpg" alt="Manifesto Baddie: lettere gotiche fucsia in 3D su retino di punti"><figcaption><h4 class="grotesk">Retino</h4></figcaption></figure>
+      <figure id="baddie-2" class="manifesto col-3 da-9 t-6 tel-10 tel-da-3"><img src="img/baddie-2.jpg" alt="Manifesto Baddie: lettere gotiche fucsia in 3D su sfondo glitch"><figcaption><h4 class="grotesk">Glitch</h4></figcaption></figure>
+      <figure id="baddie-3" class="manifesto col-3 da-6 t-6 t-da-4 tel-10"><img src="img/baddie-3.jpg" alt="Manifesto Baddie: lettere gotiche fucsia in 3D su bagliore viola"><figcaption><h4 class="grotesk">Bagliore</h4></figcaption></figure>
+      <img id="stella-baddie" class="vuoto gira" src="img/stella-03.svg" alt="">
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="progetto-04" class="progetto" aria-labelledby="cerami">
+    <div class="apertura"><div class="palco">
+        <img id="forma-cerami" src="img/forma-cerami.svg" alt="">
+        <div class="row testata">
+          <div class="testo-progetto col-4">
+            <p class="num anton" aria-hidden="true">04</p>
+            <img class="stella gira" src="img/stella-04.svg" alt="">
+            <h3 id="cerami" class="anton titolo-110">CER-AMI</h3>
+            <p class="frase grotesk">Si piega, si usa, si lava. E si ricomincia.</p>
+          </div>
+          <div class="foto-progetto col-7 da-6">
+            <img id="foto-cerami" class="foto-grande" src="img/foto-cerami.jpg" alt="Contenitore Cer-ami in tessuto cerato">
+          </div>
+        </div>
+    </div></div>
+    <div class="row descrizione">
+      <p class="grotesk paragrafo col-8 da-3 t-10 t-da-2">Packaging sostenibile per lo street food in tessuto cerato con cera d'api. Lo studio della fustella e delle pieghe ha portato a un contenitore riutilizzabile, lavabile e idrorepellente che abbatte l'uso del monouso.</p>
+    </div>
+    <div class="row file">
+      <figure id="cerami-1" class="manifesto foto col-5 da-1 t-6 tel-11"><img src="img/cerami-1.jpg" alt="Tracciati Cer-ami sul tessuto cerato, ritagli e contenitore finito visti dall'alto"><figcaption><h4 class="grotesk">La fustella</h4></figcaption></figure>
+      <figure id="cerami-2" class="manifesto foto giu-2 col-5 da-8 t-6 tel-11 tel-da-2"><img src="img/cerami-2.jpg" alt="Contenitore Cer-ami con patatine e salsa"><figcaption><h4 class="grotesk">Il contenitore</h4></figcaption></figure>
+      <figure id="cerami-3" class="manifesto foto col-5 da-4 t-8 t-da-3 tel-11"><img src="img/cerami-3.jpg" alt="Persona che mangia patatine dal contenitore Cer-ami"><figcaption><h4 class="grotesk">In mano</h4></figcaption></figure>
+      <img id="stella-puntinata" class="vuoto respira" src="img/stella-puntinata.svg" alt="">
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="progetto-05" class="progetto" aria-labelledby="disorder">
+    <div class="apertura"><div class="palco">
+        <div class="row testata">
+          <div class="testo-progetto col-5 da-8">
+            <p class="num anton" aria-hidden="true">05</p>
+            <h3 id="disorder" class="anton titolo-110">DISORDER</h3>
+            <p class="frase grotesk">Dove il caos diventa musica.</p>
+          </div>
+          <div class="foto-progetto col-6">
+            <img id="foto-disorder" class="foto-grande" src="img/foto-disorder.jpg" alt="Due copertine della rivista Disorder, arancione e viola">
+          </div>
+        </div>
+    </div></div>
+    <div class="row descrizione">
+      <p class="grotesk paragrafo col-8 da-3 t-10 t-da-2">Progetto editoriale per una rivista di musica, sviluppato con Anna Porcellini. Il n°01 è dedicato all'improvvisazione libera: in copertina le figure di Chladni, disegnate dalla sabbia che segue le vibrazioni del suono.</p>
+    </div>
+    <div class="row file">
+      <figure id="disorder-1" class="manifesto copertina col-3 da-1 t-6 tel-6"><img src="img/disorder-1.jpg" alt="Copertina viola di Disorder con onde concentriche sgranate"><figcaption><h4 class="grotesk">Il rosone</h4></figcaption></figure>
+      <figure id="disorder-2" class="manifesto copertina giu-2 col-3 da-6 t-6 tel-6"><img src="img/disorder-2.jpg" alt="Copertina arancione di Disorder con un motivo simmetrico rosso sgranato"><figcaption><h4 class="grotesk">Il caleidoscopio</h4></figcaption></figure>
+      <figure id="disorder-3" class="manifesto copertina col-3 da-4 t-6 tel-6"><img src="img/disorder-3.jpg" alt="Copertina viola di Disorder con un nastro che si avvolge in verticale"><figcaption><h4 class="grotesk">Il nastro</h4></figcaption></figure>
+      <figure id="disorder-4" class="manifesto copertina giu-1 col-3 da-10 t-6 tel-6"><img src="img/disorder-4.jpg" alt="Copertina arancione di Disorder con una sfera deformata fatta di punti"><figcaption><h4 class="grotesk">La sfera</h4></figcaption></figure>
+      <img id="stella-disorder" class="vuoto gira contrario" src="img/stella-01.svg" alt="">
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="progetto-06" class="progetto" aria-labelledby="canto">
+    <div class="apertura"><div class="palco">
+        <div class="row testata">
+          <div class="testo-progetto col-5">
+            <p class="num anton" aria-hidden="true">06</p>
+            <img class="stella gira" src="img/stella-02.svg" alt="">
+            <h3 id="canto" class="anton titolo-110">CANTO XXVI</h3>
+            <p class="frase grotesk">Due colori, ventidue pagine, un solo viaggio.</p>
+          </div>
+          <div class="foto-progetto col-6 da-7">
+            <img id="foto-canto" class="foto-grande" src="img/foto-canto.jpg" alt="Leporello Canto XXVI, aperto e chiuso">
+          </div>
+        </div>
+    </div></div>
+    <div class="row descrizione">
+      <p class="grotesk paragrafo col-8 da-3 t-10 t-da-2">Leporello dedicato al Canto XXVI dell'Inferno di Dante, quello di Ulisse. Le immagini blu sono tratte da incisioni, le fiamme rosse sono timbri fatti a mano: il tratto fine delle prime incontra il segno irregolare dei secondi, e insieme accompagnano i versi lungo le pieghe.</p>
+    </div>
+    <div class="row file">
+      <figure id="lep-fronte" class="lep-fila col-12"><div class="lep-pagine" role="img" aria-label="Le undici facciate del fronte del leporello, in ordine"><img src="leporello/p01.jpg" alt="" loading="lazy"><img src="leporello/p02.jpg" alt="" loading="lazy"><img src="leporello/p03.jpg" alt="" loading="lazy"><img src="leporello/p04.jpg" alt="" loading="lazy"><img src="leporello/p09.jpg" alt="" loading="lazy"><img src="leporello/p10.jpg" alt="" loading="lazy"><img src="leporello/p13.jpg" alt="" loading="lazy"><img src="leporello/p14.jpg" alt="" loading="lazy"><img src="leporello/p15.jpg" alt="" loading="lazy"><img src="leporello/p19.jpg" alt="" loading="lazy"><img src="leporello/p20.jpg" alt="" loading="lazy"></div><figcaption><h4 class="grotesk">Fronte</h4></figcaption></figure>
+      <figure id="lep-retro" class="lep-fila col-12"><div class="lep-pagine" role="img" aria-label="Le undici facciate del retro del leporello, in ordine"><img src="leporello/p21.jpg" alt="" loading="lazy"><img src="leporello/p22.jpg" alt="" loading="lazy"><img src="leporello/p16.jpg" alt="" loading="lazy"><img src="leporello/p17.jpg" alt="" loading="lazy"><img src="leporello/p18.jpg" alt="" loading="lazy"><img src="leporello/p11.jpg" alt="" loading="lazy"><img src="leporello/p12.jpg" alt="" loading="lazy"><img src="leporello/p05.jpg" alt="" loading="lazy"><img src="leporello/p06.jpg" alt="" loading="lazy"><img src="leporello/p07.jpg" alt="" loading="lazy"><img src="leporello/p08.jpg" alt="" loading="lazy"></div><figcaption><h4 class="grotesk">Retro</h4></figcaption></figure>
+    </div>
+    <button id="leporello-visore" type="button" aria-label="Leporello in 3D"></button>
+    <div class="row">
+      <p id="leporello-invito" class="invito grotesk col-12">Trascina per girarlo, clicca per aprirlo o chiuderlo</p>
+      <div class="pulsanti col-12">
+        <button id="leporello-apri" class="lep-bottone anton" type="button">Apri</button>
+        <button id="leporello-gira" class="lep-bottone anton" type="button">Gira</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="progetto-07" class="progetto" aria-labelledby="grow">
+    <div class="apertura"><div class="palco">
+        <div class="row testata">
+          <div class="testo-progetto col-4 da-9">
+            <p class="num anton" aria-hidden="true">07</p>
+            <img class="stella gira" src="img/stella-01.svg" alt="">
+            <h3 id="grow" class="anton titolo-110">GROW</h3>
+            <p class="frase grotesk">Piccola, giocosa, pronta a esplodere.</p>
+          </div>
+          <div class="foto-progetto col-7">
+            <img id="foto-grow" class="foto-grande" src="img/foto-grow.jpg" alt="Scritta GROW in pongo arancione su cartoncino nero, con la O arancione, rosa e viola">
+          </div>
+        </div>
+    </div></div>
+    <div class="row descrizione">
+      <p class="grotesk paragrafo col-8 da-3 t-10 t-da-2">È la storia di una crescita. Una pallina di pongo, piccola e giocosa, incontra altri elementi, si mischia con loro e cambia forma e colore. Diventa sempre più grande, fino a trasformarsi in un'enorme «esplosione» colorata.</p>
+    </div>
+    <div class="row file">
+      <figure id="grow-film" class="manifesto col-4 da-5 t-6 t-da-4 tel-12"><video id="grow-video" src="video/grow.mp4" poster="img/grow-inizio.jpg" muted loop playsinline preload="none" aria-label="Stop motion Grow in pongo"></video><div id="grow-comandi"><button id="grow-play" class="lep-bottone anton" type="button">Pausa</button><button id="grow-audio" class="lep-bottone anton" type="button">Attiva audio</button></div><figcaption><h4 class="grotesk">Lo stop motion</h4></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ LE MIE PASSIONI ============ -->
+  <section id="passioni" aria-label="Le mie passioni">
+    <img id="cerchio-puntinato" class="respira" src="img/cerchio-puntinato.svg" alt="">
+    <div class="row">
+      <h2 class="anton titolo-160 col-12"><span>LE MIE</span> <span class="outline-crema">PASSIONI</span></h2>
+      <p id="testo-passioni" class="grotesk paragrafo col-10">La mia passione è la grafica, soprattutto quella dei manifesti. Mi piacciono i titoli enormi che diventano immagine, i collage di foto, ritagli e retini, le illustrazioni disegnate a mano e i colori accesi che si fanno notare da lontano. Qui sotto ci sono alcuni dei poster che mi ispirano: diversi tra loro, ma tutti capaci di raccontare qualcosa al primo sguardo.</p>
+    </div>
+    <div class="row poster-fila">
+      <div id="passione-1" class="poster col-3 t-4 tel-6"><img src="img/passione-1.png" alt="Riferimento grafico: poster"></div>
+      <div id="passione-2" class="poster col-3 t-4 tel-6"><img src="img/passione-2.png" alt="Riferimento grafico: poster"></div>
+      <div id="passione-3" class="poster col-3 t-4 tel-6"><img src="img/passione-3.png" alt="Riferimento grafico: poster"></div>
+      <div id="passione-5" class="poster col-3 t-4 tel-6"><img src="img/passione-5.jpg" alt="Poster illustrato Spring Social"></div>
+      <div id="passione-6" class="poster col-3 t-4 tel-6"><img src="img/passione-6.jpg" alt="Poster Nancy Jazz Pulsations"></div>
+      <div id="passione-4" class="poster col-3 t-4 tel-6"><img src="img/passione-4.png" alt="Riferimento grafico: poster"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTATTI ============ -->
+  <section id="contatti" aria-label="Contatti">
+    <img id="stella-contatti" class="gira" src="img/stella-contatti.svg" alt="">
+    <div class="row">
+      <h2 id="scrivimi" class="anton col-12">SCRIVIMI!</h2>
+    </div>
+    <div class="row">
+      <div class="col-5">
+        <p id="testo-contatti">Sono sempre aperta a nuove opportunità, tirocini e collaborazioni creative. Se pensi che il mio stile possa fare al caso tuo, non esitare a contattarmi.</p>
+        <a id="contatto-mail" class="contatto anton" href="mailto:marti.carnevali14@gmail.com">marti.carnevali14@gmail.com</a>
+        <a id="contatto-tel" class="contatto anton" href="tel:+393703633031">+39 370 3633031</a>
+        <a id="contatto-insta" class="contatto anton" href="https://www.instagram.com/martinacarnevali_/" target="_blank" rel="noopener">martinacarnevali_</a>
+      </div>
+      <form id="modulo" class="grotesk col-6 da-7">
+        <h3 class="anton">LAVORIAMO INSIEME?</h3>
+        <label>Il tuo nome<input name="nome" type="text" autocomplete="name" required></label>
+        <label>La tua mail<input name="email" type="email" autocomplete="email" placeholder="nome@mail.com" required></label>
+        <label>Raccontami la tua idea<textarea name="messaggio" required></textarea></label>
+        <button class="lep-bottone anton" type="submit">Scrivimi</button>
+        <p id="modulo-esito" role="status"></p>
+      </form>
+    </div>
+    <div class="row">
+      <div id="frase-finale" class="col-12">
+        <p class="anton outline-crema">MI INTERESSA CAPIRE</p>
+        <p class="anton outline-crema">COME LE COSE</p>
+        <p class="anton">SONO FATTE.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="row">
+  <a id="logo-footer" class="col-2 t-2" href="#page"><img src="img/logo-mc.svg" alt="Martina Carnevali, torna all'inizio"></a>
+  <nav class="col-6 da-4 t-10 narrow" aria-label="Menu in fondo">
+    <a href="#chi-sono">CHI SONO</a>
+    <a href="#progetti">PROGETTI</a>
+    <a href="#passioni">PASSIONI</a>
+    <a href="#contatti">CONTATTI</a>
+  </nav>
+  <p id="footer-legale" class="col-3 da-10 narrow">© 2026 · PRIVACY · COOKIE</p>
+</footer>
+<script src="script.js"></script>
+<script src="giostra.js"></script>
+<script src="apertura.js"></script>
+<script src="contatti.js"></script>
+<script src="occhiali3d/occhiali3d.js"></script>
+<script src="leporello/leporello.js"></script>
+<script src="video/grow.js"></script>
+<script src="granelli-immagini.js"></script>
+<script src="granelli.js"></script>
+</body>
+</html>

@@ -1,0 +1,610 @@
+/* =========================================================
+   Martina Carnevali — sito creativo
+   ---------------------------------------------------------
+   IMPAGINAZIONE: ogni sezione e' fatta di righe (.row) divise
+   in 12 colonne. La stessa griglia vale per computer, tablet
+   e telefono: cambia solo quante colonne occupa un elemento.
+
+   MISURE: sono quasi tutte in rem. 1rem = 10 px del disegno,
+   e il disegno e' largo 1800 px su computer, 760 su tablet e
+   390 su telefono. Cosi' tutto segue la larghezza dello schermo.
+   In fondo al file: TABLET (fino a 1000 px) e TELEFONO (fino a 640).
+   ========================================================= */
+
+:root {
+  --bordeaux: #7d1530;
+  --nero: #160a0c;
+  --crema: #f2e6d0;
+  --magenta: #be2d5e;
+  --ombra: 0 1.4rem 3.4rem rgba(22, 10, 12, .3);
+
+  --margine: 9rem;     /* spazio ai lati della griglia */
+  --gap: 4rem;          /* spazio tra una colonna e l'altra */
+  --barra: 9rem;        /* altezza della barra in alto */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: calc(var(--largo, 100vw) / 180); /* --largo arriva da script.js */
+  scroll-padding-top: var(--barra);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+
+body { background: var(--nero); color: var(--nero); font-size: 2.2rem; overflow-x: hidden; }
+
+.page { display: block; padding-top: var(--barra); overflow: hidden; overflow: clip; background: var(--crema); }
+
+section { position: relative; }
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .75; }
+
+/* =========================================================
+   GRIGLIA A 12 COLONNE
+   col-4 = largo 4 colonne   da-9 = parte dalla colonna 9
+   t-…  t-da-…   = lo stesso, su tablet
+   tel-…  tel-da-… = lo stesso, su telefono
+   ========================================================= */
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+  padding-left: var(--margine); padding-right: var(--margine);
+}
+
+[class*="col-"] {
+  --col: 12; --da: auto; --t: 12; --t-da: auto; --tel: 12; --tel-da: auto;
+  grid-column: var(--da) / span var(--col);
+}
+.col-2 { --col: 2; } .col-3 { --col: 3; } .col-4 { --col: 4; } .col-5 { --col: 5; }
+.col-6 { --col: 6; } .col-7 { --col: 7; } .col-8 { --col: 8; } .col-10 { --col: 10; } .col-11 { --col: 11; }
+.da-1 { --da: 1; } .da-2 { --da: 2; } .da-3 { --da: 3; } .da-4 { --da: 4; } .da-5 { --da: 5; }
+.da-6 { --da: 6; } .da-7 { --da: 7; } .da-8 { --da: 8; } .da-9 { --da: 9; } .da-10 { --da: 10; }
+.t-2 { --t: 2; } .t-4 { --t: 4; } .t-6 { --t: 6; } .t-7 { --t: 7; } .t-8 { --t: 8; } .t-10 { --t: 10; } .t-11 { --t: 11; }
+.t-da-2 { --t-da: 2; } .t-da-3 { --t-da: 3; } .t-da-4 { --t-da: 4; }
+.tel-6 { --tel: 6; } .tel-10 { --tel: 10; } .tel-11 { --tel: 11; }
+.tel-da-2 { --tel-da: 2; } .tel-da-3 { --tel-da: 3; }
+
+/* ---------- Tipografia ---------- */
+.anton   { font-family: 'Anton', sans-serif; font-weight: 400; }
+.narrow  { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; }
+.grotesk { font-family: 'Space Grotesk', sans-serif; font-weight: 500; }
+
+.outline-nero     { color: transparent; -webkit-text-stroke: .2rem var(--nero); }
+.outline-crema    { color: transparent; -webkit-text-stroke: .3rem var(--crema); }
+.outline-bordeaux { color: transparent; -webkit-text-stroke: .3rem var(--bordeaux); }
+
+.paragrafo { font-size: max(2.4rem, 14px); line-height: 1.6; }
+h2 > span { display: block; }
+.titolo-210 { font-size: 24rem; line-height: .8; white-space: nowrap; }
+.titolo-176 { font-size: 22rem; line-height: .95; white-space: nowrap; }
+.titolo-160 { font-size: 18rem; line-height: .97; white-space: nowrap; }
+.titolo-110 { font-size: 13rem; line-height: .98; white-space: nowrap; }
+
+/* ---------- Animazioni leggere di stelle, puntini e lettere ----------
+   Piu' secondi = piu' lente. */
+.gira { animation: gira 26s linear infinite; }
+.contrario { animation-direction: reverse; }
+.respira { animation: respira 7s ease-in-out infinite alternate; }   /* si stringe e si allarga */
+.rientra { animation: rientra 8s ease-in-out infinite alternate; }   /* si ritira verso il bordo e si estende */
+.lettera { display: inline-block; animation: lettera 3.6s ease-in-out infinite; animation-delay: calc(var(--n) * .18s); }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes respira { from { transform: scale(.68); } to { transform: scale(1); } }
+@keyframes rientra { from { transform: translateX(48%); } to { transform: none; } }
+@keyframes lettera { 0%, 45%, 100% { transform: none; } 20% { transform: translateY(-.07em) rotate(-2deg); } }
+
+/* =========================================================
+   BARRA IN ALTO (sempre ferma)
+   ========================================================= */
+#barra {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 100;
+  height: var(--barra); padding: 0 7.4rem 0 var(--margine);
+  display: flex; align-items: center; gap: 2rem;
+  background: var(--nero);
+}
+#logo { margin-right: auto; }
+#logo img { width: 6.2rem; height: 6.1rem; }
+.menu-voce {
+  padding: .9rem 1.6rem;
+  transition: background .25s, color .25s;
+  font-size: max(2.1rem, 13px); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--crema);
+}
+/* la sezione in cui ci si trova */
+.menu-voce.qui { background: var(--crema); color: var(--nero); }
+
+/* =========================================================
+   COPERTINA
+   ========================================================= */
+#copertina {
+  height: 96.1rem; padding: 2.7rem 0 10rem; background: var(--nero);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#copertina > * { position: relative; }
+#copertina > canvas, #copertina > div:not(.row), #copertina > img { position: absolute; }
+#hero-granelli { left: 0; top: 0; width: 100%; height: 100%; }
+#blocco-nome { left: 0; top: 0; width: 115.6rem; height: 45.6rem; background: var(--bordeaux); }
+#sticker-bordeaux { right: 0; top: 0; width: 72.1rem; height: 24.5rem; background: var(--bordeaux); }
+.nome {
+  font-size: 22rem; line-height: .95;
+  color: var(--crema); text-shadow: .6rem .6rem 0 var(--nero); white-space: nowrap;
+}
+#citazione { padding: 2rem 2.2rem; background: var(--nero); box-shadow: .8rem .8rem 0 var(--bordeaux); }
+#citazione p { font-size: 2.7rem; line-height: 1.3; color: var(--crema); }
+
+/* ---------- Striscia con la citazione (inclinata) ---------- */
+#striscia {
+  position: relative; z-index: 2;
+  width: 196rem; height: 9.1rem; margin: -2.9rem 0 -6.2rem -8rem; padding: .8rem 0;
+  background: var(--nero); border: .6rem solid var(--bordeaux);
+  transform: rotate(-2deg); white-space: nowrap; overflow: hidden;
+}
+#striscia p {
+  display: flex; width: max-content;
+  animation: scorri 24s linear infinite; /* piu' secondi = piu' lenta */
+  font-size: 4rem; line-height: 1.5; letter-spacing: .02em; color: var(--crema);
+}
+/* la frase e' ripetuta 4 volte: scorre di una copia e ricomincia senza stacchi */
+#striscia span { flex: none; padding-right: 13rem; }
+#striscia .autore { padding-right: 0; margin-left: 6rem; }
+@keyframes scorri { to { transform: translateX(-25%); } }
+
+/* =========================================================
+   CHI SONO
+   ========================================================= */
+#chi-sono { padding: 27rem 0 17rem; background: var(--bordeaux); color: var(--crema); scroll-margin-top: -13rem; }
+#polaroid-posto { grid-row: 1 / span 2; }
+#polaroid {
+  position: relative; width: 50rem; margin-top: 2rem; padding: .1rem 1.2rem 0;
+  background: var(--crema); box-shadow: 1.2rem 1.2rem 0 var(--nero); color: var(--nero);
+}
+#chisono-retino { width: 100%; height: auto; padding: 10rem 0 0 1rem; background: #fff; }
+#polaroid figcaption { padding: 2rem .4rem 2.3rem; font-size: 2.4rem; line-height: 1.2; letter-spacing: .06em; }
+#nastro { position: absolute; left: 14rem; top: -1.6rem; width: 15rem; height: 4rem; background: var(--crema); transform: rotate(8deg); }
+#chi { margin-bottom: 5rem; }
+.chi-testo { font-size: max(2.4rem, 14px); line-height: 1.6; }
+#stella-chi-1 { position: absolute; right: 14rem; top: 25rem; width: 30rem; }
+#stella-chi-2 { position: absolute; right: 50rem; top: 28rem; width: 9rem; }
+#stella-chi-3 { position: absolute; right: 44rem; top: 52rem; width: 7rem; }
+
+/* =========================================================
+   I MIEI PROGETTI — titolo e giostra
+   ========================================================= */
+#progetti { padding: 14rem 0 15rem; }
+#texture-progetti { position: absolute; right: 0; top: 13.2rem; width: auto; height: 42.4rem; } /* alti come il titolo */
+#progetti-titolo { margin-top: 2.4rem; text-shadow: .8rem .8rem 0 var(--bordeaux); }
+
+/* Giostra: il movimento e' in giostra.js. L'ovale riempie questo spazio:
+   cambiando larghezza e altezza cambia anche la sua forma. */
+#giostra { position: relative; z-index: 0; width: 168rem; height: 80.5rem; margin: 11rem auto 0; }
+.riquadro { --l: 42rem; --a: 31.5rem;
+  position: absolute; left: calc(50% - var(--l) / 2); top: calc(50% - var(--a) / 2);
+  width: var(--l); height: var(--a);
+}
+.riquadro:hover { opacity: 1; }
+.riquadro-dentro {
+  position: absolute; inset: 0;
+  border: .8rem solid var(--crema); background: var(--crema);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.riquadro.attivo .riquadro-dentro { transform: scale(1.1); box-shadow: 1.2rem 1.2rem 0 var(--bordeaux); }
+.riquadro:focus-visible { outline: none; }
+.riquadro:focus-visible .riquadro-dentro { outline: 4px solid var(--nero); }
+.riquadro img { width: 100%; height: 100%; object-fit: cover; }
+.riquadro-titolo {
+  position: absolute; left: 0; top: 0; padding: .9rem 1.6rem 1rem;
+  font-size: 3.4rem; line-height: 1; white-space: nowrap;
+  background: var(--bordeaux); color: var(--crema);
+}
+#giostra-invito {
+  font-weight: 700;
+  position: absolute; left: 50%; top: 50%; width: 16rem; transform: translate(-50%, -50%);
+  text-align: center; font-size: 2.3rem; line-height: 1.2;
+}
+
+/* =========================================================
+   PROGETTI
+   ========================================================= */
+.progetto { padding: 0 0 12rem; }
+.palco { position: relative; padding-top: 14rem; }
+/* scorrendo, la foto iniziale si ingrandisce al centro (apertura.js):
+   il palco resta fermo sotto la barra finche' la foto non e' cresciuta */
+.si-apre > .palco {
+  position: -webkit-sticky; position: sticky; top: var(--barra);
+  height: calc(100vh - var(--barra)); height: calc(100svh - var(--barra));
+  padding-top: 0; display: grid; align-content: center;
+}
+.si-apre .foto-progetto { z-index: 2; }
+.testata { align-items: center; }
+.testata > * { position: relative; grid-row: 1; }
+.testo-progetto h3 { margin-bottom: 2.4rem; }
+.foto-grande { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* Il numero sta all'inizio del progetto, sopra il titolo e la descrizione */
+.num { margin: 0 0 1.6rem -.4rem; font-size: 18rem; line-height: 1; color: var(--bordeaux); }
+/* la stella gira nello spazio vuoto accanto al numero */
+.stella { position: absolute; left: 32rem; top: 4rem; width: 11rem; }
+
+/* la frase d'effetto, sotto il titolo */
+.frase { max-width: 56rem; text-wrap: balance; font-size: 3.8rem; line-height: 1.3; }
+/* la descrizione, al centro, sotto la foto iniziale */
+.descrizione { padding-top: 12rem; text-align: center; }
+.descrizione .paragrafo { text-wrap: balance; font-size: max(2.8rem, 15px); }
+
+/* File dei progetti: su due righe, ad altezze diverse, con il titolo sotto */
+.file { padding-top: 14rem; row-gap: 9rem; }
+/* stelle e puntini negli spazi liberi tra i file */
+.vuoto { align-self: center; justify-self: center; }
+.giu-1 { margin-top: 6rem; }
+.giu-2 { margin-top: 12rem; }
+.manifesto img { width: 100%; aspect-ratio: 402 / 563; object-fit: cover; box-shadow: var(--ombra); }
+.manifesto.foto img { aspect-ratio: 3 / 2; }
+.manifesto.copertina img { aspect-ratio: 3 / 4; }
+.manifesto h4, .lep-fila h4 { margin-top: 2.6rem; font-size: max(2.8rem, 15px); font-weight: 700; line-height: 1.25; }
+.invito { text-align: center; line-height: 1.6; font-size: max(2.2rem, 14px); }
+
+/* Pulsanti (leporello, video, modulo) */
+.pulsanti { display: flex; justify-content: center; gap: 3rem; margin-top: 2.2rem; }
+.lep-bottone {
+  height: 6.2rem; width: 17rem; border: 0; border-radius: 0; cursor: pointer;
+  font-size: 2.6rem; background: var(--bordeaux); color: var(--crema); transition: background .25s;
+}
+.lep-bottone:hover { background: var(--nero); }
+.lep-bottone:focus-visible { outline: 3px solid var(--nero); outline-offset: 3px; }
+
+/* 01 Occhiali 3D */
+@media (min-width: 1001px) { #occhiali { font-size: 11.2rem; } }
+#foto-occhiali { object-position: 50% 12%; aspect-ratio: 73 / 48; }
+#occhiali-visore {
+  height: 64rem; margin-top: 8rem;
+  border: 0; background: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+#occhiali-visore.preso { cursor: grabbing; }
+#occhiali-visore canvas { display: block; width: 100%; height: 100%; }
+#occhiali-visore:focus-visible { outline: 3px solid var(--bordeaux); }
+
+/* 02 Blitz */
+#foto-blitz { aspect-ratio: 868 / 545; box-shadow: 1.4rem 1.4rem 0 var(--bordeaux); }
+#blitz { font-size: 15rem; }
+#texture-blitz { grid-column: 9 / span 4; grid-row: 2; align-self: end; justify-self: end; width: 50rem; margin-right: calc(var(--margine) * -1); }
+
+/* 03 Baddie */
+#foto-baddie { aspect-ratio: 724 / 502; box-shadow: 2.1rem 2.3rem 0 var(--bordeaux); }
+#stella-baddie { grid-column: 2 / span 3; grid-row: 2; width: 22rem; }
+
+/* 04 Cer-ami */
+#forma-cerami { position: absolute; right: 0; top: 0; width: 63rem; }
+#stella-puntinata { grid-column: 10 / span 3; grid-row: 2; width: 30rem; }
+#foto-cerami { object-position: 50% 88%; aspect-ratio: 689 / 452; box-shadow: -1.2rem 1.2rem 0 var(--nero); }
+
+/* 05 Disorder */
+#foto-disorder { object-position: 50% 30%; aspect-ratio: 5 / 4; box-shadow: 1.4rem 1.4rem 0 var(--bordeaux); }
+#stella-disorder { grid-column: 10 / span 3; grid-row: 1; width: 24rem; }
+
+/* 06 XXVI Canto */
+#foto-canto { object-position: 50% 42%; aspect-ratio: 4 / 3; box-shadow: -1.2rem 1.2rem 0 var(--nero); }
+/* tutte le pagine distese: fronte e retro */
+.lep-fila + .lep-fila { margin-top: 7rem; }
+.lep-pagine { display: flex; box-shadow: var(--ombra); }
+.lep-pagine img { flex: 1; min-width: 0; aspect-ratio: 1 / 2; }
+.lep-pagine img + img { border-left: 1px solid rgba(22, 10, 12, .12); }
+/* leporello 3D (leporello/leporello.js) */
+#leporello-visore {
+  --pagina: 21.5rem;   /* larghezza di una pagina (l'altezza e' il doppio) */
+  --piega: 48;         /* apertura: 0 = tutto disteso, 80 = quasi chiuso */
+  --chiuso: 1.12;      /* quanto si ingrandisce da chiuso */
+  position: relative; display: block; width: 100%; height: 56rem; margin-top: 4rem;
+  border: 0; background: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  perspective: 300rem; overflow: hidden;
+}
+#leporello-visore.preso { cursor: grabbing; }
+#leporello-visore:focus-visible { outline: 3px solid var(--bordeaux); outline-offset: -6px; }
+.lep-corpo, .lep-foglio { position: absolute; transform-style: preserve-3d; }
+.lep-corpo { left: 50%; top: 48%; width: 0; height: 0; }
+.lep-foglio { left: 0; top: 0; width: var(--pagina); height: calc(var(--pagina) * 2); transform-origin: 0 50%; }
+.lep-faccia { position: absolute; inset: 0; background: #fff; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.lep-faccia img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.lep-faccia::after { content: ""; position: absolute; inset: 0; background: var(--nero); opacity: var(--buio, 0); }
+.lep-dietro { transform: rotateY(180deg); }
+.lep-ombra {
+  position: absolute; left: 50%; bottom: 1.2rem; width: 100rem; height: 4.6rem; border-radius: 50%;
+  background: rgba(22, 10, 12, .3); filter: blur(2rem);
+}
+
+/* 07 Grow */
+#grow-film { width: 100%; max-width: 50rem; justify-self: center; }
+#foto-grow { box-shadow: 1.4rem 1.4rem 0 var(--nero); }
+.manifesto video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; cursor: pointer; background: var(--nero); box-shadow: var(--ombra); }
+.manifesto video:focus-visible { outline: 3px solid var(--bordeaux); outline-offset: 4px; }
+#grow-comandi { display: flex; gap: 2rem; margin-top: 2.4rem; }
+#grow-comandi .lep-bottone { flex: 1; width: auto; }
+
+/* =========================================================
+   LE MIE PASSIONI
+   ========================================================= */
+#passioni { padding: 15rem 0 17rem; background: var(--bordeaux); color: var(--crema); }
+#testo-passioni { text-wrap: pretty; margin-top: 3.5rem; color: #fff; }
+.poster-fila { position: relative; margin-top: 10rem; }
+
+/* I poster: storti a riposo; col mouse sopra si raddrizzano e si ingrandiscono.
+   --storto = inclinazione a riposo, --dritto = rotazione che li raddrizza.
+   I primi quattro PNG sono gia' esportati storti, quindi partono da 0. */
+.poster { --storto: 0deg; --dritto: 0deg; --w: 100%; --h: 100%; position: relative; grid-row: 1; pointer-events: none; }
+/* zona sensibile al mouse: segue la sagoma storta del poster e resta ferma */
+.poster::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--h);
+  transform: translate(-50%, -50%) rotate(var(--inclinato)); pointer-events: auto;
+}
+.poster img {
+  width: 100%; height: auto; pointer-events: none;
+  transform: rotate(var(--storto)); transition: transform .45s cubic-bezier(.2, .8, .3, 1.15);
+}
+.poster:hover { z-index: 10; }
+.poster:hover img { transform: rotate(var(--dritto)) scale(1.12); }
+
+#passione-1 { --dritto: 11.3deg; --inclinato: -11.3deg; --w: 75%; --h: 91.5%; }
+#passione-2 { --dritto: 21.8deg; --inclinato: -21.8deg; --w: 72%; --h: 81.4%; }
+#passione-3 { --dritto: -14.3deg; --inclinato: 14.3deg; --w: 75.2%; --h: 87.9%; }
+#passione-4 { --dritto: 10deg; --inclinato: -10deg; --w: 81.2%; --h: 90.4%; }
+#passione-5 { --storto: 7deg; --inclinato: 7deg; }
+#passione-6 { --storto: -8deg; --inclinato: -8deg; }
+/* su computer: tutti su una riga, sovrapposti */
+@media (min-width: 1001px) {
+  #passione-1 { --da: 2; width: 40rem;   margin: 3.6rem 0 0 5.7rem; }
+  #passione-2 { --da: 1; width: 44rem;   margin: 18rem 0 0 0; }
+  #passione-3 { --da: 4; width: 53.8rem; margin: 0 0 0 -5.8rem; }
+  #passione-4 { --da: 7; width: 38.3rem; margin: .6rem 0 0 1rem; }
+  #passione-5 { --da: 6; width: 39.6rem; margin: 18rem 0 0 -2.4rem; }
+  #passione-6 { --da: 8; width: 38.4rem; margin: 12rem 0 0 3.7rem; }
+}
+#cerchio-puntinato { position: absolute; right: 16rem; top: 13rem; width: 32rem; }
+
+/* =========================================================
+   CONTATTI
+   ========================================================= */
+#contatti { padding: 15rem 0 18rem; background: var(--nero); color: var(--crema); }
+#stella-contatti { position: absolute; right: 24rem; top: 16rem; width: 22rem; }
+#scrivimi { margin-bottom: 9rem; font-size: 26rem; line-height: 1; text-shadow: 1rem 1rem 0 var(--bordeaux); white-space: nowrap; }
+#testo-contatti {
+  margin-bottom: 8rem;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 400; font-size: max(2.4rem, 14px); line-height: 1.55;
+}
+.contatto { display: block; width: max-content; margin-top: 3.6rem; padding: 1.6rem 2rem; font-size: 2.8rem; line-height: 3.6rem; white-space: nowrap; background: var(--bordeaux); }
+#contatto-tel { background: var(--crema); color: var(--nero); }
+
+/* modulo per chi vuole lavorare con lei (contatti.js) */
+#modulo { padding: 4.4rem; background: var(--crema); box-shadow: 1.4rem 1.4rem 0 var(--bordeaux); font-size: max(2.2rem, 14px); color: var(--nero); }
+#modulo h3 { font-size: 4.6rem; line-height: 1.1; margin-bottom: 3rem; }
+#modulo label { display: block; margin-bottom: 2.4rem; }
+#modulo input, #modulo textarea {
+  display: block; width: 100%; margin-top: .8rem; padding: 1.2rem 1.6rem;
+  border: 2px solid var(--nero); border-radius: 0; background: #fff;
+  font: inherit; line-height: 1.5; color: var(--nero);
+}
+#modulo textarea { height: 15rem; resize: none; }
+#modulo ::placeholder { color: #75686a; opacity: 1; }
+#modulo input:focus, #modulo textarea:focus { outline: 3px solid var(--bordeaux); outline-offset: 0; }
+#modulo .lep-bottone { width: 100%; }
+#modulo-esito { font-size: max(1.8rem, 13px); line-height: 1.5; }
+#modulo-esito:not(:empty) { margin-top: 1.8rem; }
+
+/* la frase della copertina, in chiusura */
+#frase-finale { margin-top: 18rem; text-align: center; font-size: 8.8rem; line-height: 1.2; }
+#frase-finale .outline-crema { -webkit-text-stroke-width: .2rem; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer { align-items: center; padding-top: 5rem; padding-bottom: 5rem; background: var(--bordeaux); color: var(--crema); font-size: max(1.8rem, 12px); letter-spacing: .08em; }
+#logo-footer img { width: 6.2rem; height: 6.1rem; }
+footer nav { display: flex; justify-content: space-between; }
+#footer-legale { text-align: right; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  #striscia p, .gira, .respira, .rientra, .lettera { animation: none; }
+  .riquadro-dentro, .poster img { transition: none; }
+}
+
+/* =========================================================
+   TABLET (e telefono) — fino a 1000 px
+   ========================================================= */
+@media (max-width: 1000px) {
+  html { font-size: calc(var(--largo, 100vw) / 76); }
+  :root { --margine: 4.4rem; --gap: 2rem; --barra: 7rem; --ombra: 0 .8rem 2.2rem rgba(22, 10, 12, .3); }
+  body { font-size: 1.8rem; }
+  [class*="col-"] { grid-column: var(--t-da) / span var(--t); }
+
+  .paragrafo, .chi-testo, .invito, #testo-contatti, #modulo { font-size: 1.8rem; }
+  .frase { font-size: 2.8rem; }
+  .descrizione { padding-top: 7rem; }
+  .descrizione .paragrafo { font-size: 2rem; }
+  .manifesto h4, .lep-fila h4 { margin-top: 1.8rem; font-size: 2.1rem; }
+  .titolo-210 { font-size: 15rem; }
+  .titolo-176 { font-size: 11rem; }
+  .titolo-160 { font-size: 14rem; }
+  .titolo-110, #blitz { font-size: 8.4rem; }
+
+  #barra { padding-right: 2.8rem; gap: 1rem; }
+  #logo img { width: 4.8rem; height: 4.7rem; }
+  .menu-voce { font-size: 1.7rem; padding: 1.2rem 1.4rem; }
+
+  #copertina { height: 82rem; padding: 2.6rem 0 9rem; }
+  .nome { font-size: 15rem; }
+  #blocco-nome { width: 100%; height: 32rem; }
+  #sticker-bordeaux { display: none; }
+  #striscia { width: 84rem; height: 6.6rem; margin: -2.4rem 0 -4.2rem -4rem; padding: .5rem 0; border-width: .4rem; }
+  #striscia p { font-size: 2.8rem; }
+  #striscia span { padding-right: 8rem; }
+  #striscia .autore { margin-left: 4rem; }
+
+  #chi-sono { padding: 15rem 0 11rem; scroll-margin-top: -6rem; }
+  #polaroid-posto { grid-row: auto; }
+  #polaroid { width: 31rem; }
+  #polaroid figcaption { padding: 1.6rem .3rem 1.8rem; font-size: 2rem; }
+  #nastro { left: 9rem; width: 12rem; height: 3.4rem; }
+  #stella-chi-1 { right: 4rem; top: 13rem; width: 14rem; }
+  #stella-chi-2 { right: 21rem; top: 12rem; width: 5rem; }
+  #stella-chi-3 { display: none; }
+  #chisono-retino { padding-top: 8rem; }
+  #chi { align-self: center; margin: 0; }
+  .chi-testo { margin-top: 6rem; }
+
+  #progetti { padding: 11rem 0 10rem; }
+  #texture-progetti { top: 10.6rem; height: 12.8rem; }
+  #giostra { width: 72rem; height: 62rem; margin-top: 9rem; }
+  .riquadro { --l: 22rem; --a: 16.5rem; }
+  .riquadro-dentro { border-width: .5rem; }
+  .riquadro-titolo { padding: .6rem 1rem .7rem; font-size: 2rem; }
+  #giostra-invito { font-size: 2.2rem; }
+
+  .progetto { padding: 0 0 8rem; }
+  .palco { padding-top: 9rem; }
+  .testata > * { grid-row: auto; }
+  .testo-progetto { margin-bottom: 5rem; }
+  .testo-progetto h3 { margin-bottom: 2rem; }
+  .num { margin-bottom: 1rem; font-size: 14rem; }
+  .stella { left: auto; right: 2rem; top: 3rem; width: 10rem; }
+  #forma-cerami { width: 40rem; }
+  #texture-blitz { grid-column: 10 / span 3; width: 22rem; }
+  #stella-baddie { grid-column: 1 / span 3; width: 13rem; }
+  #stella-puntinata { grid-column: 11 / span 2; width: 11rem; }
+  #stella-disorder { display: none; }
+
+  .file { padding-top: 9rem; row-gap: 5rem; }
+  .giu-1 { margin-top: 3rem; }
+  .giu-2 { margin-top: 6rem; }
+  .copertina { margin-top: 0; margin-bottom: 5rem; }
+  .copertina:nth-child(even) { margin-top: 5rem; margin-bottom: 0; }
+
+  #occhiali-visore { height: 46rem; margin-top: 5rem; }
+  /* le pagine distese si scorrono di lato con il dito */
+  .lep-fila + .lep-fila { margin-top: 4rem; }
+  .lep-pagine { margin: 0 calc(var(--margine) * -1); padding: 0 var(--margine) 2.4rem; overflow-x: auto; box-shadow: none; -webkit-overflow-scrolling: touch; }
+  .lep-pagine img { flex: 0 0 15rem; width: 15rem; box-shadow: 0 .6rem 1.4rem rgba(22, 10, 12, .22); }
+  .lep-fila h4 { margin-top: .6rem; }
+  #leporello-visore { --pagina: 13rem; --piega: 60; --chiuso: 1.6; height: 48rem; perspective: 200rem; }
+  .lep-bottone { height: 5.4rem; font-size: 2.2rem; }
+
+  #passioni { padding: 11rem 0 12rem; }
+  .poster-fila { margin-top: 6rem; row-gap: 1rem; }
+  .poster { grid-row: auto; }
+  .poster { width: 112%; margin: 0 0 0 -6%; align-self: center; }
+  #cerchio-puntinato { right: 4rem; top: 11rem; width: 17rem; }
+  #grow-film { max-width: none; }
+
+  #contatti { padding: 10rem 0 11rem; }
+  #scrivimi { margin-bottom: 5rem; font-size: 17rem; text-shadow: .7rem .7rem 0 var(--bordeaux); }
+  #stella-contatti { right: 9rem; top: 43rem; width: 14rem; }
+  #testo-contatti { margin-bottom: 4rem; }
+  .contatto { margin-top: 2rem; font-size: 2.4rem; line-height: 2.8rem; }
+  #modulo { margin-top: 7rem; }
+  #frase-finale { margin-top: 12rem; font-size: 7.4rem; }
+
+  footer { row-gap: 3rem; font-size: 1.6rem; }
+  footer nav a { padding: 1rem 0; }
+  #footer-legale { text-align: center; }
+}
+
+/* =========================================================
+   TELEFONO — fino a 640 px
+   ========================================================= */
+@media (max-width: 640px) {
+  html { font-size: calc(var(--largo, 100vw) / 39); }
+  :root { --margine: 2rem; --gap: 1.2rem; --barra: 5.8rem; }
+  [class*="col-"] { grid-column: var(--tel-da) / span var(--tel); }
+
+  .outline-nero { -webkit-text-stroke-width: .15rem; }
+  .outline-crema, .outline-bordeaux { -webkit-text-stroke-width: .18rem; }
+  .paragrafo, .chi-testo, #testo-contatti, #modulo { font-size: 1.7rem; }
+  .invito { font-size: 1.6rem; line-height: 1.4; }
+  .titolo-210, .titolo-160 { font-size: 9rem; }
+  .titolo-176 { font-size: 9.4rem; }
+  .titolo-110, #blitz { font-size: 6.4rem; }
+
+  #barra { padding: 0 .7rem 0 var(--margine); gap: .2rem; }
+  #logo img { width: 3.8rem; height: 3.7rem; }
+  .menu-voce { padding: 1.4rem .8rem; font-size: 1.35rem; letter-spacing: .04em; }
+  .menu-voce.qui { padding: .8rem; }
+
+  #copertina { height: calc(100svh - var(--barra)); min-height: 54rem; max-height: 78rem; padding: 2.2rem 0 6.4rem; }
+  .nome { font-size: 8rem; text-shadow: .4rem .4rem 0 var(--nero); }
+  #blocco-nome { height: 18.6rem; }
+  #citazione { padding: 1.4rem 1.6rem; box-shadow: .6rem .6rem 0 var(--bordeaux); }
+  #citazione p { font-size: 1.9rem; }
+  #striscia { width: 44rem; height: 5.4rem; margin: -2.2rem 0 -3.2rem -2.5rem; }
+  #striscia p { font-size: 2.2rem; }
+
+  #chi-sono { padding: 9rem 0 7rem; scroll-margin-top: -2rem; }
+  #polaroid { width: 29rem; margin-left: 1.6rem; box-shadow: .8rem .8rem 0 var(--nero); }
+  #polaroid figcaption { font-size: 1.8rem; }
+  #stella-chi-1 { right: 3rem; top: 52rem; width: 9rem; }
+  #stella-chi-2 { right: 1.4rem; top: 11rem; width: 4rem; }
+  #chi { margin-top: 5.6rem; }
+  .chi-testo { margin-top: 2.6rem; }
+
+  #progetti { padding: 7rem 0 7rem; }
+  #progetti-titolo { margin-top: 1rem; text-shadow: .5rem .5rem 0 var(--bordeaux); }
+  #texture-progetti { top: 6.8rem; height: 7.6rem; }
+  #giostra { width: 37.4rem; height: 58rem; margin-top: 5rem; }
+  .riquadro { --l: 13.8rem; --a: 10.6rem; }
+  .riquadro-dentro { border-width: .3rem; }
+  .riquadro-titolo { padding: .5rem .8rem; font-size: 1.5rem; }
+  #giostra-invito { width: 9rem; font-size: 1.7rem; }
+
+  .progetto { padding: 0 0 5rem; }
+  .palco { padding-top: 6.4rem; }
+  .testo-progetto { margin-bottom: 3.4rem; }
+  .testo-progetto h3 { margin-bottom: 1.4rem; }
+  .num { margin-bottom: .6rem; font-size: 10rem; }
+  .stella { right: 1.4rem; top: 1.6rem; width: 7rem; }
+  .foto-grande, #foto-baddie { box-shadow: .8rem .8rem 0 var(--bordeaux); }
+  #foto-occhiali { box-shadow: none; }
+  #foto-grow { box-shadow: .8rem .8rem 0 var(--nero); }
+  #foto-cerami, #foto-canto { box-shadow: -.8rem .8rem 0 var(--nero); }
+  #forma-cerami { width: 21rem; }
+  .vuoto { display: none; }
+
+  .file { padding-top: 6.4rem; row-gap: 5rem; }
+  .giu-1, .giu-2 { margin-top: 0; }
+  .frase { font-size: 2.2rem; }
+  .descrizione { padding-top: 4.4rem; }
+  .descrizione .paragrafo { font-size: 1.7rem; }
+  .manifesto h4, .lep-fila h4 { margin-top: 1.4rem; font-size: 1.9rem; }
+  .file.larga:has(.copertina) { row-gap: 0; }
+  .copertina { margin-bottom: 3.6rem; }
+  .copertina:nth-child(even) { margin-top: 3.6rem; }
+  .manifesto.copertina h4 { font-size: 1.7rem; }
+
+  #occhiali-visore { height: 32rem; margin-top: 3rem; }
+  .lep-fila + .lep-fila { margin-top: 0; }
+  .lep-pagine img { flex-basis: 13rem; width: 13rem; }
+  .lep-fila h4 { margin-top: 0; }
+  #leporello-visore { --pagina: 8.6rem; --piega: 67; --chiuso: 1.9; height: 38rem; margin-top: 2rem; perspective: 150rem; }
+  .lep-ombra { height: 2.6rem; filter: blur(1.2rem); }
+  .pulsanti { gap: 1.6rem; }
+  .lep-bottone { height: 5rem; width: 14rem; font-size: 2rem; }
+  #grow-comandi { gap: 1.2rem; margin-top: 1.8rem; }
+
+  #passioni { padding: 7rem 0 9rem; }
+  #testo-passioni { margin-top: 2.4rem; }
+  .poster-fila { margin-top: 4rem; row-gap: 0; }
+  .poster { width: 118%; margin-left: -9%; }
+  #cerchio-puntinato { right: 2rem; top: 6rem; width: 7.6rem; }
+
+  #contatti { padding: 7rem 0 8rem; }
+  #scrivimi { margin-bottom: 3rem; font-size: 8.8rem; text-shadow: .5rem .5rem 0 var(--bordeaux); }
+  #stella-contatti { right: 4rem; top: 41rem; width: 8rem; }
+  #testo-contatti { margin-bottom: 3rem; }
+  .contatto { margin-top: 1.6rem; padding: 1.2rem 1.6rem; font-size: 2.1rem; line-height: 2.6rem; }
+  #modulo { margin-top: 5rem; padding: 2.6rem 2.2rem 3rem; box-shadow: .8rem .8rem 0 var(--bordeaux); }
+  #modulo h3 { font-size: 3.4rem; margin-bottom: 2.2rem; }
+  #modulo input, #modulo textarea { font-size: max(1.7rem, 16px); } /* sotto i 16 px l'iPhone ingrandisce la pagina */
+  #modulo-esito { font-size: 1.5rem; }
+  #frase-finale { margin-top: 8rem; font-size: 4.3rem; line-height: 1.25; }
+  #frase-finale .outline-crema { -webkit-text-stroke-width: .12rem; }
+
+  footer { row-gap: 2rem; padding-top: 3.4rem; padding-bottom: 3.4rem; font-size: 1.4rem; letter-spacing: .05em; text-align: center; }
+  #logo-footer img { width: 5rem; height: 4.9rem; margin: 0 auto; }
+}
